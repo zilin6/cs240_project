@@ -6,6 +6,19 @@ import json
 import random
 import ast
 import random
+import logging
+
+logging.basicConfig(
+    filename='log.txt',           # ← 输出日志文件名
+    level=logging.INFO,           # ← 设置日志级别
+    format='%(asctime)s %(levelname)s:%(message)s',  # 日志格式
+    filemode='w'                  # 每次运行清空旧日志；用 'a' 表示追加
+)
+
+
+log = logging.getLogger(__name__)
+
+
 class SetCoverSample(MRJob):
 
     def configure_args(self):
@@ -26,13 +39,18 @@ class SetCoverSample(MRJob):
             # self.I_N_Set = ast.literal_eval(lines[1])
 
     def mapper_init(self):
+        # log.info("11111111111111111")
         self.load_selected()
 
     def steps(self):
         return [MRStep(
             mapper_init=self.mapper_init,
                        mapper=self.mapper_group,
-                       reducer=self.reducer_group)
+                       reducer=self.reducer_group),
+                MRStep(
+                    mapper=self.mapper_final,
+                    reducer=self.reducer_final
+                )
                 ]
 
     def mapper_group(self, _, line):
@@ -53,7 +71,11 @@ class SetCoverSample(MRJob):
                 if num  >= self.options.m ** (1 - i * self.options.alpha) and num < self.options.m ** (1 - (i - 1) * self.options.alpha):
                         # random(0,1)
                     j = random.randint(1, int(2 * (self.options.m) ** (( i + 1 ) * self.options.alpha) ) )
-                    yield f'group_{i}',[j,set_id,raw]
+                    # log.info(f"num : {num}")
+                    # log.info(f"i : {i}")
+                    # log.info(f"j range : {int(2 * (self.options.m) ** (( i + 1 ) * self.options.alpha) )}")
+                    # log.info(f"j : {j}")
+                    yield f'group_{i}',[j,set_id,value]
 
     def reducer_group(self, key, values):
         # if str(key).startswith('group_'):
@@ -61,20 +83,27 @@ class SetCoverSample(MRJob):
         i = key.split('_')[1]
         if len(values) <= ( self.options.m ** (self.options.mu / 2)) :
             for j,set_id,raw in values:
+                # log.info(f"group_{i}_{j} : {set_id,raw}")
                 yield f'group_{i}_{j}', [set_id,raw]
                 # yield f'group_{i}_{group_num}',{set_id,raw}
         else:
             for j,set_id,raw in  values:
                 pro = random.random()
+                # log.info(f"pro : {pro}")
                 if pro < self.options.m ** (self.options.mu / 2) / len(values):
+                    # log.info(f"group_{i}_{j} : {set_id,raw}")
                     yield f'group_{i}_{j}',[set_id,raw]
     
     def mapper_final(self,key,value):
+        log.info(f"mapper_final : {key} {value}")
         yield key, value
         
     def reducer_final(self, key, values): 
-        if len(values) <= 4 * self.options.m ** (self.options.mu / 2):
-            yield key, list(values)
+        value = list(values)
+        # log.info(f"reducer_final : {key} {value}")
+        if len(value) <= 4 * self.options.m ** (self.options.mu / 2):
+            # log.info(f"reducer_final : {key} {value}")
+            yield key, value
         else:
             yield "FAIL"
             
