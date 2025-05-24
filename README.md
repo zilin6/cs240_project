@@ -26,4 +26,4 @@ note : heavy vertex是动态变化的，因为在该phase中，如果其他节�
 
 
 ### debug
-python runner.py 2> log.txt
+python runner_new.py 2> log.txt
