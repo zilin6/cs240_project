@@ -1,14 +1,14 @@
 # Bseline
 
-from collections import defaultdict
 import json
 import argparse
 import os
-import pandas as pd
 import numpy as np
 from itertools import chain
 import time
 import sys
+import argparse
+from pathlib import Path
 
 def get_adjacency_matrix(graph, nodes):
     start_time = time.time()
@@ -28,7 +28,7 @@ def get_adjacency_matrix(graph, nodes):
     return adj_mtrx, memory, exec_time
 
 
-def maximal_independent_sets(graph, strategy='min degree'):
+def maximal_independent_sets(graph, solution_num, strategy='min degree'):
     start_time = time.time()
     
     nodes_array = np.array(graph).flatten()
@@ -50,7 +50,8 @@ def maximal_independent_sets(graph, strategy='min degree'):
     
     max_ind_sets = {}
     track_nodes = []
-    while len(track_nodes) < len(nodes_degree):
+    max_ind_set_num = 0
+    while len(track_nodes) < len(nodes_degree) and max_ind_set_num < solution_num:
         sub_nodes_degree = {key: nodes_degree[key] for key in nodes_degree.keys() if key not in track_nodes}
         if strategy == 'min degree':
             priority_node = min(sub_nodes_degree, key=sub_nodes_degree.get)
@@ -62,7 +63,7 @@ def maximal_independent_sets(graph, strategy='min degree'):
         track_nodes += [priority_node]
         track_sets = []
         
-        while len(max_ind_set) > 0:
+        while len(max_ind_set) > 0 and max_ind_set_num < solution_num:
             bad_nodes = []
             for node in nodes:
                 for in_node in max_ind_set:
@@ -86,6 +87,7 @@ def maximal_independent_sets(graph, strategy='min degree'):
             else:
                 if not any(set(max_ind_set).issubset(set(mis)) for mis in max_ind_sets[priority_node]):
                     max_ind_sets[priority_node].append(max_ind_set.copy())
+                    max_ind_set_num += 1
                 max_ind_set = max_ind_set[:-1]
 
     max_ind_sets = {tuple(sorted(mis)) for mis in chain.from_iterable(list(max_ind_sets.values()))}
@@ -153,7 +155,7 @@ def run_mis_algorithm(input_file, output_file, strategy='min degree'):
     edges = convert_graph_data(graph_data)
     
     print("Computing, Please Wait")
-    mis_results, exec_time, memory_usage = maximal_independent_sets(edges, strategy)
+    mis_results, exec_time, memory_usage = maximal_independent_sets(edges, 1, strategy)
     
     print("Computation Finished")
     save_results_to_json(mis_results, exec_time, memory_usage, output_file)
@@ -162,8 +164,12 @@ def run_mis_algorithm(input_file, output_file, strategy='min degree'):
 
 
 if __name__ == '__main__':
-    INPUT_FILE = "D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/graph_init.json"
-    OUTPUT_FILE = "D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/baseline_mis_results.json"
+    parser = argparse.ArgumentParser()
+    parser.add_argument('graph', type=str, help="Input Graph File")
+    args = parser.parse_args()
+    
+    INPUT_FILE = args.graph
+    OUTPUT_FILE = Path("results") / Path(INPUT_FILE).name
     STRATEGY = "min degree"
     
     results = run_mis_algorithm(INPUT_FILE, OUTPUT_FILE, STRATEGY)

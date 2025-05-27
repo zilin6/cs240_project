@@ -1,5 +1,7 @@
 import json
 from collections import defaultdict
+import argparse
+from pathlib import Path
 
 def convert_edges_to_json(edges_file, output_file):
     adjacency = defaultdict(set)
@@ -28,9 +30,12 @@ def convert_edges_to_json(edges_file, output_file):
     print(f"Transformation Complete, Result Saved in {output_file}")
 
 if __name__ == "__main__":
-    INPUT_EDGES_FILE = "D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/dataset/facebook_original/0.edges"
-    OUTPUT_JSON_FILE = "D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/dataset/facebook_generate/0.json"
+    parser = argparse.ArgumentParser()
+    parser.add_argument('input_file', type=str, help="Edge File to be transformed")
+    args = parser.parse_args()
     
-    # 执行转换
-    convert_edges_to_json(INPUT_EDGES_FILE, OUTPUT_JSON_FILE)
+    INPUT_FILE = args.input_file
+    OUTPUT_JSON_FILE = Path("dataset/facebook_generate") / Path(INPUT_FILE).with_suffix(".json").name
+    
+    convert_edges_to_json(INPUT_FILE, OUTPUT_JSON_FILE)
     print("Task Finished")

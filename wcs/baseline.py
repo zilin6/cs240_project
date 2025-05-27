@@ -3,6 +3,8 @@ from heapq import *
 import json
 import time
 import sys
+import argparse
+from pathlib import Path
 
 class PriorityQueue:
     def __init__(self):
@@ -90,10 +92,11 @@ def weightedsetcover(S, w):
         scopy[a].clear()
         pq.addtask(a, MAXPRIORITY)
     
+    cost = round(cost, 2)
     end_memory = pq.get_memory_usage() + sys.getsizeof(selected) + sys.getsizeof(udict) + sys.getsizeof(scopy) + sys.getsizeof(cost) + sys.getsizeof(coverednum)
     elapsed_time = time.time() - start_time
     memory_usage = end_memory - start_memory
-               
+    
     return selected, cost, elapsed_time, memory_usage
 
 def read_setcover_data(file_path):
@@ -158,8 +161,12 @@ def run_setcover_algorithm(input_file, output_file):
     return True
 
 if __name__ == '__main__':
-    INPUT_FILE = "D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/wcs/input.json"
-    OUTPUT_FILE = "D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/wcs/baseline_wcs_results.json"
+    parser = argparse.ArgumentParser()
+    parser.add_argument('graph', type=str, help="Input Graph File")
+    args = parser.parse_args()
+    
+    INPUT_FILE = args.graph
+    OUTPUT_FILE = Path("results") / Path(INPUT_FILE).name
 
     if run_setcover_algorithm(INPUT_FILE, OUTPUT_FILE):
         print("Task Finished")

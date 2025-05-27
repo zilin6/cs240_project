@@ -20,7 +20,7 @@ def run_sample_groups(input_file, c_set_file, output_file, epsilon, alpha, mu, m
         '--m', str(m),
         '--l', str(l),
         '--c_set', c_set_file,
-        '-r', 'local',
+        # '-r', 'local',
         '--jobconf', 'mapreduce.job.reduces=4'
     ]
 
@@ -94,4 +94,4 @@ def run_setcover_pipeline(input_file):
     print("Finished")
 
 if __name__ == '__main__':
-    run_setcover_pipeline('dataset/foodreview_generate/foodreview_data.json')
+    run_setcover_pipeline('dataset/foodreview_generate/test.json')

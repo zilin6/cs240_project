@@ -11,15 +11,15 @@ logging.basicConfig(level=logging.INFO)
 
 def run_sample_groups(input_file, selected_file,output_file, phase, alpha, mu, n):
     cmd = [
-        'python', 'mis/mis_sample.py', input_file,
+        'python', 'mis_sample.py', input_file,
         '--i-set', selected_file,
         '--phase', str(phase),
         '--alpha', str(alpha),
         '--mu', str(mu),
         '--n', str(n),
         '--jobconf', 'mapreduce.job.reduces=4',
-        #   '-v',
         # '-r', 'local', 
+        #   '-v',
     ]
     log.info(f"Running sampling command: {' '.join(cmd)}")
     with open(output_file, 'w') as f_out:
@@ -27,10 +27,10 @@ def run_sample_groups(input_file, selected_file,output_file, phase, alpha, mu, n
 
 def run_update_status(input_file, selected_file, output_file):
     cmd = [
-        'python', 'mis/mis_update.py', input_file,
+        'python', 'mis_update.py', input_file,
         '--i-set', selected_file,
-        #   '-v',
         # '-r', 'local',
+        #   '-v',
     ]
     log.info(f"Running update command: {' '.join(cmd)}")
     with open(output_file, 'w') as f_out:
@@ -113,7 +113,7 @@ def run_mis_pipeline(initial_graph, alpha=0.1, mu=0.2, n=1000):
     # I set 包含 I 中的节点以及他们的邻居
     I_Set = set()
     I_N_Set = set()
-    selected_file = 'D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/I_N_Set.json'
+    selected_file = 'I_N_Set.json'
     with open(selected_file, 'w') as f:
         f.write(f'{I_Set}\n')
         f.write(f'{I_N_Set}')
@@ -121,14 +121,14 @@ def run_mis_pipeline(initial_graph, alpha=0.1, mu=0.2, n=1000):
     for i in range(1, total_phases + 1):
         log.info(f'>>> Phase {i}')
         print("phase",i)
-        grouped_file = f'D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/phase_{i}_grouped.json'
+        grouped_file = f'phase_{i}_grouped.json'
         
         # 计算并分组：调用mis_sample.py对节点进行分组
         run_sample_groups(input_file, selected_file, grouped_file, i, alpha, mu, n)
         num = calc_heavy_num(grouped_file) # 计算重节点数量
         
         # 当重节点数量超过阈值时，循环选择并更新
-        updated_file = f'D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/state_phase_{i}.json'
+        updated_file = f'state_phase_{i}.json'
         tmp = 0
         while num >= n ** (i * alpha):    
             tmp += 1
@@ -140,7 +140,7 @@ def run_mis_pipeline(initial_graph, alpha=0.1, mu=0.2, n=1000):
             input_file = updated_file
             # 更新 grouped.json    
             
-            shutil.copy(grouped_file, f'D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/tmp_{i}_{tmp}.json')
+            shutil.copy(grouped_file, f'tmp_{i}_{tmp}.json')
             run_sample_groups(input_file, selected_file,grouped_file, i, alpha, mu, n)
             # 更新 selected_file ,其实里面就是 I_set 以及 I_N_set
             num = calc_heavy_num(grouped_file)
@@ -151,4 +151,4 @@ def run_mis_pipeline(initial_graph, alpha=0.1, mu=0.2, n=1000):
     log.info(f'✅ Final MIS output stored in {input_file}')
 
 if __name__ == '__main__':
-    run_mis_pipeline('D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/mis/graph_init.json', alpha=0.1, mu=0.2, n=10)
+    run_mis_pipeline('dataset/facebook_generate/3980.json', alpha=0.1, mu=0.2, n=10)

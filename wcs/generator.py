@@ -1,6 +1,8 @@
 import json
 from collections import defaultdict
 import sys
+import argparse
+from pathlib import Path
 
 def parse_reviews(file_path):
     reviews = []
@@ -52,7 +54,7 @@ def convert_to_set_cover(reviews):
     for i, (time_str, group) in enumerate(time_groups.items(), 1):
         result[f"S{i}"] = {
             'elements': list(group['elements']),
-            'weight': round(group['weight'], 2)  # 最终权重保留两位小数
+            'weight': round(group['weight'], 2)
         }
         
     return result
@@ -61,22 +63,27 @@ def format_as_tab_separated(set_cover_data):
     formatted_lines = []
     for key, value in set_cover_data.items():
         value_str = json.dumps(value, separators=(',', ':'))
-        formatted_lines.append(f'{key}\t{value_str}')
+        formatted_lines.append(f'"{key}"\t{value_str}')
     return '\n'.join(formatted_lines)
 
-def main():    
-    input_file = "D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/wcs/dataset/finefoods_original/test.txt"
+def main():   
+    parser = argparse.ArgumentParser()
+    parser.add_argument('input_file', type=str, help="Food review file to be transformed")
+    parser.add_argument('output_file', type=str, help="Path for transformed file to be saved")
+    args = parser.parse_args()
+     
+    INPUT_FILE = args.input_file
+    OUTPUT_JSON_FILE = args.output_file
     
     try:
-        reviews = parse_reviews(input_file)
+        reviews = parse_reviews(INPUT_FILE)
         set_cover_data = convert_to_set_cover(reviews)
         formatted_output = format_as_tab_separated(set_cover_data)
-        output_file = 'D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/wcs/dataset/foodreview_generate/foodreview_data.json'
-        with open(output_file, 'w', encoding='utf-8') as f:
+        with open(OUTPUT_JSON_FILE, 'w', encoding='utf-8') as f:
             f.write(formatted_output)
         
         print(f"Successfully Handle {len(reviews)} reviews, generate {len(set_cover_data)} set")
-        print(f"Transformation Complete, Results Saved in {output_file}")
+        print(f"Transformation Complete, Results Saved in {OUTPUT_JSON_FILE}")
         
     except Exception as e:
         print(f"Transformation Interrupt, Error: {e}")
