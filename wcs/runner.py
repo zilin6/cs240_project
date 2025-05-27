@@ -13,20 +13,20 @@ def write_set_file(C_Set,  path):
 
 def run_sample_groups(input_file, c_set_file, output_file, epsilon, alpha, mu, m, l):
     cmd = [
-        'python', 'wcs/wcs_sample.py', input_file,
+        'python', 'wcs_sample.py', input_file,
         '--epsilon', str(epsilon),
         '--alpha', str(alpha),
         '--mu', str(mu),
         '--m', str(m),
         '--l', str(l),
         '--c_set', c_set_file,
-        # '-r', 'local',
+        '-r', 'local',
         '--jobconf', 'mapreduce.job.reduces=4'
     ]
 
     while True:
         with open(output_file, 'w') as f_out:
-            subprocess.run(cmd, stdout=f_out)
+            subprocess.run(cmd, stdout=f_out, cwd='./')
         if not sampling_failed(output_file):
             break
         print("retry")
@@ -44,27 +44,36 @@ def run_setcover_pipeline(input_file):
     alpha = 0.5
     mu = 0.5
     epsilon = 0.5
-    m = 10
+    m = 0
     l = 0
+
+    total_elements = set()
     with open(input_file) as f:
         for line in f:
+            m += 1
             set_id, val_str = line.split('\t')
             val = json.loads(val_str)
             elements = val["elements"]
             weight = val["weight"]
+          
+            for element in elements:    
+                total_elements.add(element)
             l = max(1 , len(elements) / weight)       
     # 这里需要使用mapreduce计算l吗？先遍历吧，需要的话后面加，感觉不需要
     print("l : ", l)
     S_Set = set()
     C_Set = set()
-    C_Set_file = 'D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/wcs/C_Set.json'
+    C_Set_file = 'C_Set.json'
     write_set_file(C_Set, C_Set_file)
-    output_file = 'D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/wcs/output.json'
+    output_file = 'output.json'
     # n 为 元素总数量
-    while len(C_Set) <= 15:
+    # print(num)
+    print(total_elements)
+    while len(C_Set) < len(total_elements):
          # 这里需要有一个 mapreduce 来计算每个集合的单位代价
          # 参数 C_Set, l , \epsilon
         run_sample_groups(input_file, C_Set_file, output_file,epsilon,alpha,mu,m,l)
+        # print(1)
         with open(output_file) as f:
             for line in f:
                 group_id, val_str = line.split('\t')
@@ -85,4 +94,4 @@ def run_setcover_pipeline(input_file):
     print("Finished")
 
 if __name__ == '__main__':
-    run_setcover_pipeline('D:/Shanghaitech/2025Spring/CS240/Project/cs240_project/wcs/input.json')
+    run_setcover_pipeline('dataset/foodreview_generate/foodreview_data.json')
