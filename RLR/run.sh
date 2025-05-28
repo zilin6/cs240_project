@@ -1,0 +1,1 @@
+python main.py edges.json --mu 0.9 --max-rounds 10 > output.txt

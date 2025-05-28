@@ -1,0 +1,4 @@
+"A"	{"weight":1,"neighbors": ["C", "D", "B"]}
+"B"	{"weight":2,"neighbors": ["C", "A"]}
+"C"	{"weight":3,"neighbors": ["D", "B", "A"]}
+"D"	{"weight":4,"neighbors": ["C", "A"]}
