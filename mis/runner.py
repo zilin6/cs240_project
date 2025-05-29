@@ -106,10 +106,14 @@ def centralized_finish(input_file,selected_file,I_Set,I_N_Set):
  
     
 
-def run_mis_pipeline(initial_graph, alpha=0.1, mu=0.2, n=1000):
-    input_file = initial_graph
+def run_mis_pipeline(input_file, alpha=0.1, mu=0.2):
+    # input_file = initial_graph
     total_phases = int(1 / alpha)
-    
+    n = 0
+    with open(input_file) as f:
+        for line in f:
+            n += 1
+
     # I set 包含 I 中的节点以及他们的邻居
     I_Set = set()
     I_N_Set = set()
@@ -139,7 +143,6 @@ def run_mis_pipeline(initial_graph, alpha=0.1, mu=0.2, n=1000):
             # 打补丁加个break
             input_file = updated_file
             # 更新 grouped.json    
-            
             shutil.copy(grouped_file, f'tmp_{i}_{tmp}.json')
             run_sample_groups(input_file, selected_file,grouped_file, i, alpha, mu, n)
             # 更新 selected_file ,其实里面就是 I_set 以及 I_N_set
@@ -148,7 +151,7 @@ def run_mis_pipeline(initial_graph, alpha=0.1, mu=0.2, n=1000):
         # 如果执行了 while 循环,那么 I_Set和I_N_Set是有效的
         centralized_finish(grouped_file,selected_file,I_Set,I_N_Set)
 
-    log.info(f'✅ Final MIS output stored in {input_file}')
+    # log.info(f'✅ Final MIS output stored in {input_file}')
 
 if __name__ == '__main__':
-    run_mis_pipeline('dataset/facebook_generate/3980.json', alpha=0.1, mu=0.2, n=10)
+    run_mis_pipeline('dataset/facebook_generate/107.json', alpha=0.1, mu=0.2)
