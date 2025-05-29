@@ -6,6 +6,8 @@ import subprocess
 import logging
 import random
 import shutil
+import argparse
+from pathlib import Path
 log = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
@@ -60,17 +62,20 @@ def central_select(file,output_file,I_Set,I_N_Set):
             list = json.loads(list)
             group_id = json.loads(group_id)
             if str(group_id).startswith('group_'):
-                random.shuffle(list)
-                node, neighbors = list[0]
+                # random.shuffle(list)
+                for node,neighbors in list:
+                    # node, neighbors = list[0]
+                    if node not in I_N_Set:
                 # 阈值判断在 mapreduce中完成
                 # selected.append((node, neighbors))
-                I_Set.add(node)
-                for neighbor in neighbors:
-                    I_N_Set.add(neighbor)
+                        I_Set.add(node)
+                        for neighbor in neighbors:
+                            I_N_Set.add(neighbor)
+                        break
                 # 这里的neighbors 是一个list
     # print("selected : ", selected)
-    print("I_Set : ", I_Set)
-    print("I_N_Set : ", I_N_Set)
+    # print("I_Set : ", I_Set)
+    # print("I_N_Set : ", I_N_Set)
     with open(output_file, 'w') as f:
             f.write(f'{I_Set}\n')
             f.write(f'{I_N_Set}')
@@ -96,9 +101,10 @@ def centralized_finish(input_file,selected_file,I_Set,I_N_Set):
     print("heavy_dict : ", heavy_dict)
    
     for node in heavy_set:
-        I_Set.add(node) 
-        for neighbor in heavy_dict[node]:
-            I_N_Set.add(neighbor)
+        if node not in I_N_Set:
+            I_Set.add(node) 
+            for neighbor in heavy_dict[node]:
+                I_N_Set.add(neighbor)
 
     with open(selected_file, 'w') as f:
             f.write(f'{I_Set}\n')
@@ -154,4 +160,11 @@ def run_mis_pipeline(input_file, alpha=0.1, mu=0.2):
     # log.info(f'✅ Final MIS output stored in {input_file}')
 
 if __name__ == '__main__':
-    run_mis_pipeline('dataset/facebook_generate/107.json', alpha=0.1, mu=0.2)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('graph', type=str, help="Input Graph File")
+    args = parser.parse_args()
+    
+    INPUT_FILE = args.graph
+    # OUTPUT_FILE = Path("results") / Path(INPUT_FILE).name
+  
+    run_mis_pipeline( INPUT_FILE , alpha=0.1, mu=0.2)
