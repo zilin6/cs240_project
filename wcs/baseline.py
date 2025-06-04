@@ -134,8 +134,10 @@ def save_results_to_json(selected_indices, cost, elapsed_time, memory_usage, out
     try:
         selected_sets = [set_keys[i] for i in selected_indices]
         selected_sets_str = ','.join(selected_sets)
+        # print(len(selected_sets_str))
         result = {
             "selected_sets": selected_sets_str,
+            "selected_sets number":len(selected_sets_str),
             "total_weight": cost,
             "processing_time_seconds": elapsed_time,
             "memory_usage_bytes": memory_usage
@@ -167,7 +169,7 @@ if __name__ == '__main__':
     
     INPUT_FILE = args.graph
     OUTPUT_FILE = Path("results") / Path(INPUT_FILE).name
-
+    print(OUTPUT_FILE)
     if run_setcover_algorithm(INPUT_FILE, OUTPUT_FILE):
         print("Task Finished")
     else:
