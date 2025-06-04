@@ -17,7 +17,5 @@ with open("edges.txt") as f:
 with open("graph_init.json", "w") as fout:
     for node in graph:
         neighbors = list(graph[node])
-        data = {
-            "neighbors": neighbors
-        }
+        data = {"neighbors": neighbors}
         fout.write(f"{json.dumps(node)}\t{json.dumps(data)}\n")

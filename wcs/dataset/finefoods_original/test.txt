@@ -1,0 +1,161 @@
+product/productId: B001E4KFG0
+review/userId: A3SGXH7AUHU8GW
+review/profileName: delmartian
+review/helpfulness: 1/1
+review/score: 5.0
+review/time: 1303862400
+review/summary: Good Quality Dog Food
+review/text: I have bought several of the Vitality canned dog food products and have found them all to be of good quality. The product looks more like a stew than a processed meat and it smells better. My Labrador is finicky and she appreciates this product better than  most.
+
+product/productId: B00813GRG4
+review/userId: A1D87F6ZCVE5NK
+review/profileName: dll pa
+review/helpfulness: 0/0
+review/score: 1.0
+review/time: 1346976000
+review/summary: Not as Advertised
+review/text: Product arrived labeled as Jumbo Salted Peanuts...the peanuts were actually small sized unsalted. Not sure if this was an error or if the vendor intended to represent the product as "Jumbo".
+
+product/productId: B000LQOCH0
+review/userId: ABXLMWJIXXAIN
+review/profileName: Natalia Corres "Natalia Corres"
+review/helpfulness: 1/1
+review/score: 4.0
+review/time: 1219017600
+review/summary: "Delight" says it all
+review/text: This is a confection that has been around a few centuries.  It is a light, pillowy citrus gelatin with nuts - in this case Filberts. And it is cut into tiny squares and then liberally coated with powdered sugar.  And it is a tiny mouthful of heaven.  Not too chewy, and very flavorful.  I highly recommend this yummy treat.  If you are familiar with the story of C.S. Lewis' "The Lion, The Witch, and The Wardrobe" - this is the treat that seduces Edmund into selling out his Brother and Sisters to the Witch.
+
+product/productId: B000UA0QIQ
+review/userId: A395BORC6FGVXV
+review/profileName: Karl
+review/helpfulness: 3/3
+review/score: 2.0
+review/time: 1307923200
+review/summary: Cough Medicine
+review/text: If you are looking for the secret ingredient in Robitussin I believe I have found it.  I got this in addition to the Root Beer Extract I ordered (which was good) and made some cherry soda.  The flavor is very medicinal.
+
+product/productId: B006K2ZZ7K
+review/userId: A1UQRSCLF8GW1T
+review/profileName: Michael D. Bigham "M. Wassir"
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 1350777600
+review/summary: Great taffy
+review/text: Great taffy at a great price.  There was a wide assortment of yummy taffy.  Delivery was very quick.  If your a taffy lover, this is a deal.
+
+product/productId: B006K2ZZ7K
+review/userId: ADT0SRK1MGOEU
+review/profileName: Twoapennything
+review/helpfulness: 0/0
+review/score: 4.0
+review/time: 1342051200
+review/summary: Nice Taffy
+review/text: I got a wild hair for taffy and ordered this five pound bag. The taffy was all very enjoyable with many flavors: watermelon, root beer, melon, peppermint, grape, etc. My only complaint is there was a bit too much red/black licorice-flavored pieces (just not my particular favorites). Between me, my kids, and my husband, this lasted only two weeks! I would recommend this brand of taffy -- it was a delightful treat.
+
+product/productId: B006K2ZZ7K
+review/userId: A1SP2KVKFXXRU1
+review/profileName: David C. Sullivan
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 1340150400
+review/summary: Great!  Just as good as the expensive brands!
+review/text: This saltwater taffy had great flavors and was very soft and chewy.  Each candy was individually wrapped well.  None of the candies were stuck together, which did happen in the expensive version, Fralinger's.  Would highly recommend this candy!  I served it at a beach-themed party and everyone loved it!
+
+product/productId: B006K2ZZ7K
+review/userId: A3JRGQVEQN31IQ
+review/profileName: Pamela G. Williams
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 1336003200
+review/summary: Wonderful, tasty taffy
+review/text: This taffy is so good.  It is very soft and chewy.  The flavors are amazing.  I would definitely recommend you buying it.  Very satisfying!!
+
+product/productId: B000E7L2R4
+review/userId: A1MZYO9TZK0BBI
+review/profileName: R. James
+review/helpfulness: 1/1
+review/score: 5.0
+review/time: 1322006400
+review/summary: Yay Barley
+review/text: Right now I'm mostly just sprouting this so my cats can eat the grass. They love it. I rotate it around with Wheatgrass and Rye too
+
+product/productId: B00171APVA
+review/userId: A21BT40VZCCYT4
+review/profileName: Carol A. Reed
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 1351209600
+review/summary: Healthy Dog Food
+review/text: This is a very healthy dog food. Good for their digestion. Also good for small puppies. My dog eats her required amount at every feeding.
+
+product/productId: B007HERNSO
+review/userId: A2WPAPA1IJOAI0
+review/profileName: wolfe275 "wolfe275"
+review/helpfulness: 6/8
+review/score: 2.0
+review/time: 1313107200
+review/summary: Dog Food Masquerading as Cat Food
+review/text: My cat loved the dry version of spot's stew.  When she was sick with a UTI, I purchased this in hopes of adding some additional fluid to her diet.  When I dumped it in her bowel, she looked up at me as if I were mad, and I couldn't blame her.  It is literally "stew," with whole chunks of peas, carrots, etc. in it.  Cats are carnivores.  I have owned several, and I have never seen one of them willingly eat a piece of fruit or vegetable, grain products excluded, that hadn't been completely ground up and disguised in something else.<br /><br />She took one sniff and walked away.  Of course, cats are unpredictable creatures and YMMV.  But there are loads of good quality pate-style wet foods and all-meat wet foods that most cats are more likely to prefer.
+
+product/productId: B007HERNSO
+review/userId: A3EYP9APJQF5OQ
+review/profileName: Jennifer S.
+review/helpfulness: 1/1
+review/score: 5.0
+review/time: 1346544000
+review/summary: Exceptional Cat Food!
+review/text: Oh, this is some good cat food!<br />Have you ever opened a can of Friskies and gagged at the awful smell? How can your cat eat that?<br />This cat food smells pretty good, and it simply looks and smells like good food. My kittens made so much noise when I opened that can! They gobbled it right up, and I have to admit that it smelled pretty good.
+
+product/productId: B007HERNSO
+review/userId: A2CBYJDTC6TT1I
+review/profileName: Victoria
+review/helpfulness: 1/1
+review/score: 5.0
+review/time: 1341446400
+review/summary: Kitty is in love!
+review/text: This stuff looks disgusting, it really does. It's like meat soup that has been pureed. My cat goes nuts for it. She chirps her tiny cat meow at me whenever I get up in the morning and when I come home from work. I put her dry food in, that she used to love (will definitely switch to Spot's Stew dry next time I buy) and she looks at me like I'm evil. All she wants now is her succulent salmon.
+
+product/productId: B007HERNSO
+review/userId: AJWZ0Y2SW3MD7
+review/profileName: Straykat8
+review/helpfulness: 1/1
+review/score: 3.0
+review/time: 1329782400
+review/summary: Cats review
+review/text: I purchased this for my 15 year old cat who has health issues. Unfortunately, this cat decided after about 2 cans that she was not going to eat any more health food. She didn't eat the first cans very well even though I tried giving it in the morning when she's the hungriest and she licked a couple times and then followed me around meowing for something else. I finally gave up and gave it to the other cats. Two of the seven other cats will eat it but they leave the peas and anything else that is not mashed. So as far as I'm concerned it is great food, but the cats weren't impressed.
+
+product/productId: B003BJZMSM
+review/userId: A2JBZHQVQF7MV0
+review/profileName: Sherry
+review/helpfulness: 1/2
+review/score: 2.0
+review/time: 1274832000
+review/summary: Pretty tasteless
+review/text: Quite tasteless and they make you order so many. I am stuck with 12 bags of this tasteless stuff. I am not ordering large amounts of anything from Amazon again. So often I don't like it and I am stuck with so much on hand.
+
+product/productId: B003BJZMSM
+review/userId: A3VGVI0XC85JVR
+review/profileName: P.rose
+review/helpfulness: 0/1
+review/score: 1.0
+review/time: 1346803200
+review/summary: Rice Krispy on steroids
+review/text: I really wanted these to be good, but they are very bland and taste nothing like potatoes.  Actually they taste more like Rice Krispies cereal. If you want something that tastes more like a potato chip, bout low in calories, buy the Popchip.<a href="http://www.amazon.com/gp/product/B001RVAWY0">Popchips, Original, 0.8-Ounce Single Serve Bags (Pack of 24)</a>
+
+product/productId: B003BJZMSM
+review/userId: A1ANPMPOYVPMSB
+review/profileName: T. DELP
+review/helpfulness: 0/1
+review/score: 2.0
+review/time: 1342051200
+review/summary: Fries
+review/text: These classic fries have no flavor at all.  They are crisp but they are like crisp air.  I am sorry I am stuck with so many of them.  I don't even want to give them to my friends, they just aren't good at all.
+
+product/productId: B003BJZMSM
+review/userId: AR8NQVTCWM9QP
+review/profileName: Miss Betsey Trotwood "Only bad witches are ugly"
+review/helpfulness: 0/1
+review/score: 1.0
+review/time: 1333929600
+review/summary: Salted Styrofoam - But Low-Cal!
+review/text: Gourmet Basics indeed! I think the basics are to keep it simple and let the natural flavor of the food shine through. I am blown away that they have actually managed to make a "natural food" taste faker than <a href="http://www.amazon.com/gp/product/B00346J90Y">Andy Capp Hot Fries, 3-Ounce Bags (Pack of 12)</a>. Rice cakes have a luxurious mouth-feel compared to these. I couldn't get past the fake flavor and horrible texture.<br /><br />I just can't imagine what type of odd palate people must have to think that these abominations are tasty. Perhaps people who are on a restricted diet might find these a convenient snack food. Or parents tricking their kids into eating healthy. I can almost promise the parents that these snacks will go uneaten. I would have been more likely to eat the unsweetened Baker's Chocolate in the pantry before I'd eat these.<br /><br />Though this product might be suggested by Amazon if you purchase Popcorners or Popchips, do not buy it. These are nothing like Popcorners or Popchips, these "Smart Fries" are nothing but awful.

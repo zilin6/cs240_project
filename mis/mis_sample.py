@@ -18,7 +18,7 @@ class MISSampleGroups(MRJob):
         self.add_passthru_arg('--n', type=int, default=1000)
         self.add_passthru_arg('--phase', type=int, default=1)
         self.add_file_arg('--i-set', help='Selected MIS nodes file')
-
+        
     def load_selected(self):
         self.I_Set = set()
         self.I_N_Set = set()
