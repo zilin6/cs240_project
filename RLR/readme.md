@@ -1,0 +1,1 @@
+python wvc_random_generator.py 15 --output_file dataset/random_generator/random_data.json

@@ -2,7 +2,8 @@ from mrjob.job import MRJob
 import json
 import random
 from collections import defaultdict
-
+import logging
+log = logging.getLogger(__name__)
 
 class MRRandomizedLocalRatio(MRJob):
 
@@ -53,6 +54,7 @@ class MRRandomizedLocalRatio(MRJob):
             for u, v in sampled_edges:
                 if u in covered_nodes and v in covered_nodes:
                     continue
+                # log.info(f"weights : {weights}")
                 eps = min(weights[u], weights[v])
                 weights[u] -= eps
                 weights[v] -= eps

@@ -70,17 +70,9 @@ def run_setcover_pipeline(input_file):
     C_Set = set()
     C_Set_file = 'C_Set.json'
     write_set_file(C_Set, C_Set_file)
-    output_file = 'output.json'
-    total_weight = 0
+    output_file = 'tmp.json'
     # n 为 元素总数量
-    # print(num)
-    # print(total_elements)
-   
     while len(C_Set) < len(total_elements):
-       
-         # 这里需要有一个 mapreduce 来计算每个集合的单位代价
-         # 参数 C_Set, l , \epsilon
-        # print("length of C_Set",len(C_Set))
         run_sample_groups(input_file, C_Set_file, output_file,epsilon,alpha,mu,m,l)
         # print(1)
         with open(output_file) as f:
@@ -110,6 +102,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Run set cover pipeline.")
     parser.add_argument("input_file", type=str, help="Path to the input data file.")
     args = parser.parse_args()
-
     # Run the pipeline with the provided input file
     run_setcover_pipeline(args.input_file)
